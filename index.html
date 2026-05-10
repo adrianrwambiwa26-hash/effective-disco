@@ -1,0 +1,347 @@
+# AI Land Feasibility Proposal Agent (GitHub Pages Ready)
+
+Save this as `index.html` inside a GitHub repository and enable GitHub Pages.
+
+This tool helps you:
+
+* Analyze land opportunities
+* Generate feasibility study proposals
+* Create investor-style summaries
+* Estimate risks and opportunities
+* Produce downloadable proposal documents
+
+---
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Land Feasibility AI Agent</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    textarea, input, select {
+      background: #111827;
+      border: 1px solid #374151;
+      color: white;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    .gradient {
+      background: linear-gradient(135deg,#2563eb,#7c3aed);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="max-w-7xl mx-auto p-6">
+
+    <div class="mb-10 text-center">
+      <h1 class="text-5xl font-black mb-4">
+        🏙️ AI Land Feasibility Agent
+      </h1>
+
+      <p class="text-gray-300 text-lg">
+        Generate property development feasibility proposals instantly.
+      </p>
+    </div>
+
+
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <div class="glass rounded-3xl p-6">
+
+        <h2 class="text-2xl font-bold mb-6">
+          Property Inputs
+        </h2>
+
+        <div class="space-y-4">
+
+          <input id="siteName"
+            class="w-full p-4 rounded-xl"
+            placeholder="Site Name / Project Name" />
+
+          <input id="location"
+            class="w-full p-4 rounded-xl"
+            placeholder="Location" />
+
+          <input id="landSize"
+            class="w-full p-4 rounded-xl"
+            placeholder="Land Size (sqm)" />
+
+          <input id="purchasePrice"
+            class="w-full p-4 rounded-xl"
+            placeholder="Purchase Price" />
+
+          <select id="developmentType"
+            class="w-full p-4 rounded-xl">
+
+            <option>Student Accommodation</option>
+            <option>Luxury Apartments</option>
+            <option>Mixed Use</option>
+            <option>Retail Center</option>
+            <option>Office Building</option>
+            <option>Industrial</option>
+            <option>Affordable Housing</option>
+            <option>Hotel</option>
+
+          </select>
+
+          <textarea id="notes"
+            rows="8"
+            class="w-full p-4 rounded-xl"
+            placeholder="Add zoning details, nearby amenities, road access, universities, risks, municipal info, ideas, etc."></textarea>
+
+          <button onclick="generateProposal()"
+            class="gradient w-full p-4 rounded-2xl font-bold text-lg hover:scale-[1.01] transition-all">
+            ⚡ Generate Feasibility Proposal
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="glass rounded-3xl p-6">
+
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-bold">
+            Generated Proposal
+          </h2>
+
+          <button onclick="downloadProposal()"
+            class="bg-green-600 hover:bg-green-500 px-5 py-3 rounded-xl font-bold">
+            Download
+          </button>
+        </div>
+
+        <div id="output"
+          class="whitespace-pre-wrap text-gray-200 leading-7">
+
+          Your AI feasibility proposal will appear here...
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="mt-12 glass rounded-3xl p-6">
+
+      <h2 class="text-3xl font-black mb-6">
+        🤖 Optional OpenAI Integration
+      </h2>
+
+      <p class="text-gray-300 mb-6">
+        Add your OpenAI API key to generate much smarter investor-grade reports.
+      </p>
+
+      <input id="apiKey"
+        class="w-full p-4 rounded-xl"
+        placeholder="Paste OpenAI API Key (optional)" />
+
+      <button onclick="generateWithAI()"
+        class="mt-4 bg-purple-600 hover:bg-purple-500 px-6 py-4 rounded-xl font-bold">
+        Generate Using AI
+      </button>
+
+    </div>
+
+  </div>
+
+
+<script>
+
+function generateProposal() {
+
+  const siteName = document.getElementById('siteName').value;
+  const location = document.getElementById('location').value;
+  const landSize = document.getElementById('landSize').value;
+  const purchasePrice = document.getElementById('purchasePrice').value;
+  const developmentType = document.getElementById('developmentType').value;
+  const notes = document.getElementById('notes').value;
+
+
+  const estimatedUnits = Math.floor(parseInt(landSize || 0) / 35);
+
+  const proposal = `
+LAND FEASIBILITY STUDY
+━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT
+${siteName}
+
+LOCATION
+${location}
+
+DEVELOPMENT TYPE
+${developmentType}
+
+LAND SIZE
+${landSize} sqm
+
+PURCHASE PRICE
+${purchasePrice}
+
+ESTIMATED DEVELOPMENT POTENTIAL
+- Approximate unit yield: ${estimatedUnits} units
+- Strong opportunity for densification
+- Potential recurring rental income
+- Potential capital appreciation
+
+SITE OBSERVATIONS
+${notes}
+
+MARKET POSITIONING
+The proposed development has the potential to perform strongly within the local property market due to increasing urban demand, population growth, transport accessibility, and housing pressure.
+
+FINANCIAL OUTLOOK
+- Opportunity for long-term cash flow
+- Potential high occupancy rates
+- Development scalability possible
+- Attractive investor positioning
+
+RISK FACTORS
+- Municipal approval timelines
+- Construction inflation
+- Infrastructure constraints
+- Interest rate volatility
+- Zoning limitations
+
+RECOMMENDED NEXT STEPS
+1. Conduct municipal zoning verification
+2. Confirm bulk and height restrictions
+3. Appoint professional consultants
+4. Conduct traffic and environmental assessments
+5. Prepare concept architecture
+6. Build financial model
+
+CONCLUSION
+This site presents promising development potential subject to detailed municipal, engineering, and financial verification.
+
+Generated by AI Land Feasibility Agent
+`;
+
+  document.getElementById('output').innerText = proposal;
+}
+
+
+async function generateWithAI() {
+
+  const apiKey = document.getElementById('apiKey').value;
+
+  if (!apiKey) {
+    alert('Please enter an OpenAI API key');
+    return;
+  }
+
+  const siteName = document.getElementById('siteName').value;
+  const location = document.getElementById('location').value;
+  const landSize = document.getElementById('landSize').value;
+  const purchasePrice = document.getElementById('purchasePrice').value;
+  const developmentType = document.getElementById('developmentType').value;
+  const notes = document.getElementById('notes').value;
+
+  document.getElementById('output').innerText = 'Generating AI feasibility report...';
+
+  const prompt = `
+Create a professional land feasibility study proposal.
+
+Project Name: ${siteName}
+Location: ${location}
+Land Size: ${landSize}
+Purchase Price: ${purchasePrice}
+Development Type: ${developmentType}
+Notes: ${notes}
+
+Generate:
+- executive summary
+- development strategy
+- SWOT analysis
+- estimated revenue opportunities
+- investor positioning
+- market demand analysis
+- development risks
+- recommended next steps
+- conclusion
+
+Make it sound professional and investor-grade.
+`;
+
+
+  try {
+
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'gpt-4.1-mini',
+        messages: [
+          {
+            role: 'user',
+            content: prompt
+          }
+        ],
+        temperature: 0.7
+      })
+    });
+
+
+    const data = await response.json();
+
+    document.getElementById('output').innerText =
+      data.choices[0].message.content;
+
+  } catch (error) {
+
+    document.getElementById('output').innerText =
+      'Error generating proposal. Check API key and internet connection.';
+
+  }
+}
+
+
+function downloadProposal() {
+
+  const text = document.getElementById('output').innerText;
+
+  const blob = new Blob([text], { type: 'text/plain' });
+
+  const link = document.createElement('a');
+
+  link.href = URL.createObjectURL(blob);
+
+  link.download = 'feasibility-study.txt';
+
+  link.click();
+}
+
+</script>
+
+</body>
+</html>
+```
+
